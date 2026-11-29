@@ -29,7 +29,8 @@ function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Support for education, research, careers and community development."
-        intro="Our services respond to educational, research, professional and community-development needs. Each engagement is discussed and scoped according to the client’s objectives, the nature of the service and the resources required."
+        intro="Our services respond to educational, research, professional and community-development needs."
+        more="Each engagement is discussed and scoped according to the client’s objectives, the nature of the service and the resources required."
       />
       <Section>
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter services">
@@ -48,9 +49,9 @@ function ServicesPage() {
             </button>
           ))}
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {shown.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} index={i} />
+        <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {shown.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
           ))}
         </div>
         {shown.length === 0 && <p className="py-10 text-center text-sm text-muted-foreground">No services in this category.</p>}

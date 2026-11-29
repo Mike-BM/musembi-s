@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { btn } from "./ui";
 
@@ -31,6 +31,34 @@ export function Ticks({ items, className }: { items: ReactNode[]; className?: st
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Keeps detail one tap away. The text stays in the page, so search engines can still read it. */
+export function More({
+  label = "Read more",
+  light,
+  className,
+  children,
+}: {
+  label?: string;
+  light?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className={cn("group/more", className)}>
+      <summary
+        className={cn(
+          "inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm py-1.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden",
+          light ? "text-gold" : "text-primary hover:text-primary-deep",
+        )}
+      >
+        <span>{label}</span>
+        <ChevronDown className="h-4 w-4 transition-transform group-open/more:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="mt-2">{children}</div>
+    </details>
   );
 }
 

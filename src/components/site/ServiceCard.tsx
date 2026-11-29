@@ -1,73 +1,66 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Service } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { Scene, type SceneName } from "./art";
+import { More, Ticks } from "./blocks";
 
-export function ServiceCard({ 
-  service, 
-  index, 
-  compact = false 
-}: { 
-  service: Service; 
-  index?: number;
-  compact?: boolean;
-}) {
-  const Icon = service.icon;
+const SERVICE_ART: Record<string, SceneName> = {
+  "educational-consultancy": "consultancy",
+  "tuition-learning-support": "tuition",
+  "mentorship-guidance": "mentorship",
+  "teacher-support": "teaching",
+  "curriculum-cbc-cbe": "curriculum",
+  "research-academic-support": "research",
+  "career-professional": "career",
+  "language-services": "language",
+  "content-resource-development": "resources",
+  "digital-learning": "digital",
+  "workshops-training": "workshop",
+  "educational-projects": "projects",
+  "environmental-education": "environment",
+};
 
+export function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="group flex h-full flex-col rounded-lg border border-border bg-card p-6 sm:p-7 shadow-2xs transition-all duration-200 hover:border-primary/30 hover:shadow-soft">
-      <div className="flex items-start justify-between gap-4">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-secondary text-primary border border-border/60 transition-colors group-hover:bg-primary group-hover:text-white">
-          <Icon className="h-5 w-5" strokeWidth={1.5} />
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="text-[0.68rem] font-semibold uppercase tracking-wider text-muted-foreground bg-secondary/80 px-2 py-0.5 rounded">
-            {service.category}
-          </span>
-          {index !== undefined && (
-            <span className="font-mono text-xs text-gold font-medium">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          )}
+    <article className="group overflow-hidden rounded-lg border border-border bg-card shadow-2xs transition-shadow hover:shadow-soft">
+      {/* Phones: small picture beside the title. Larger screens: picture on top. */}
+      <div className="flex items-center gap-4 p-4 pb-0 sm:block sm:p-0">
+        <div className="w-24 shrink-0 overflow-hidden rounded-md sm:w-full sm:rounded-none">
+          <Scene
+            name={SERVICE_ART[service.slug] ?? "consultancy"}
+            className="aspect-[8/5] sm:aspect-[2/1]"
+          />
         </div>
+        <h3 className="font-display text-lg font-normal leading-snug text-primary-deep sm:px-5 sm:pt-5">
+          {service.title}
+        </h3>
       </div>
-
-      <h3 className="mt-5 font-display text-lg font-normal tracking-tight text-primary-deep group-hover:text-primary transition-colors">
-        {service.title}
-      </h3>
-
-      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-        {service.summary}
-      </p>
-
-      {!compact && service.deliverables && service.deliverables.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-border/50">
-          <p className="text-[0.7rem] font-bold uppercase tracking-wider text-primary/80 mb-2">
-            May include
-          </p>
-          <ul className="space-y-1.5 text-xs text-foreground/80">
-            {service.deliverables.slice(0, 4).map((item, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <Check className="h-3.5 w-3.5 text-gold shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+      <div className="px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground group-has-[details[open]]:line-clamp-none">
+          {service.summary}
+        </p>
+        <More label="Details" className="mt-1">
+          {service.deliverables.length > 0 && (
+            <>
+              <p className="mb-2 text-[0.7rem] font-bold uppercase tracking-wider text-primary/80">
+                May include
+              </p>
+              <Ticks className="text-xs" items={service.deliverables.slice(0, 4)} />
+            </>
+          )}
+          <p className="mt-3 text-xs text-muted-foreground">For: {service.audience}</p>
+        </More>
+        <div className="mt-2 flex justify-end border-t border-border/40 pt-3">
+          <Link
+            to="/contact"
+            search={{ service: service.title }}
+            aria-label={`Enquire about ${service.title}`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-deep"
+          >
+            <span>Enquire</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-      )}
-
-      <div className="mt-auto pt-6 flex items-center justify-between border-t border-border/40">
-        <span className="text-xs text-muted-foreground max-w-[65%]">
-          {service.audience}
-        </span>
-        <Link 
-          to="/contact" 
-          search={{ service: service.title }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-deep transition-colors"
-        >
-          <span>Enquire</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
       </div>
     </article>
   );

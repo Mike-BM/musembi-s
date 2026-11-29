@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowRight, Download, Search } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardList, Download, FileText, Newspaper, Presentation, Search, ScrollText } from "lucide-react";
 import { PageHero, CtaBand, inputCls } from "@/components/site/ui";
-import { Section } from "@/components/site/blocks";
+import { Section, More } from "@/components/site/blocks";
 import { useSite } from "@/lib/portal/context";
 import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,15 @@ export const Route = createFileRoute("/resources")({
     }),
   component: ResourcesPage,
 });
+
+const TYPE_ICONS: Record<string, typeof FileText> = {
+  "Study Guide": BookOpen,
+  "Teaching Material": Presentation,
+  "Training Manual": ClipboardList,
+  "Scholarly Article": ScrollText,
+  Newsletter: Newspaper,
+  Handbook: BookOpen,
+};
 
 const distinct = (xs: (string | undefined)[]) => Array.from(new Set(xs.filter((x): x is string => !!x))).sort();
 
@@ -59,7 +68,8 @@ function ResourcesPage() {
       <PageHero
         eyebrow="Resources"
         title="Knowledge and resources for learning, teaching and professional growth."
-        intro="The Resources section provides useful materials and practical insights for learners, educators, researchers and professionals: study guides, subject notes, revision exercises, teaching and learning materials, curriculum and assessment insights, research guidance, professional-development materials, digital-learning resources and environmental-education content."
+        intro="The Resources section provides useful materials and practical insights for learners, educators, researchers and professionals."
+        more="It includes study guides, subject notes, revision exercises, teaching and learning materials, curriculum and assessment insights, research guidance, professional-development materials, digital-learning resources and environmental-education content."
       />
       <Section>
         <div className="mb-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
@@ -83,15 +93,22 @@ function ResourcesPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {shown.map((p) => (
+          <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {shown.map((p) => {
+              const Icon = TYPE_ICONS[p.category] ?? FileText;
+              return (
               <article key={p.id} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-2xs transition-shadow hover:shadow-soft">
+                <span className="mb-4 grid h-14 w-14 place-items-center rounded-lg bg-primary text-white">
+                  <Icon className="h-7 w-7" strokeWidth={1.5} aria-hidden="true" />
+                </span>
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <span className="rounded bg-secondary px-2.5 py-0.5 font-semibold uppercase tracking-wider text-primary">{p.category}</span>
                   <span className="text-muted-foreground">{p.publishedDate}</span>
                 </div>
                 <h2 className="mt-4 font-display text-lg font-semibold leading-snug text-primary-deep">{p.title}</h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+                <More label="Details" className="mt-2">
+                  <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+                </More>
                 {(p.audience || p.level || p.subject) && (
                   <p className="mt-3 text-xs text-muted-foreground">{[p.subject, p.level, p.audience].filter(Boolean).join(" · ")}</p>
                 )}
@@ -110,7 +127,8 @@ function ResourcesPage() {
                   )}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
 

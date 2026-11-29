@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useSite } from "@/lib/portal/context";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.jpeg";
+import { More } from "./blocks";
 
 const baseBtn = "inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
 
@@ -86,14 +87,17 @@ export function PageHero({
   eyebrow,
   title,
   intro,
+  more,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
+  /** Extra introduction shown when the visitor asks for it. */
+  more?: ReactNode;
 }) {
   return (
     <section className="relative border-b border-border/40 bg-primary-deep text-primary-foreground">
-      <div className="container-site relative py-16 sm:py-20 lg:py-24">
+      <div className="container-site relative py-10 sm:py-14 lg:py-16">
         <p className="eyebrow text-gold/90 animate-rise flex items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
           <span>{eyebrow}</span>
@@ -102,9 +106,14 @@ export function PageHero({
           {title}
         </h1>
         {intro && (
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 animate-rise">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 animate-rise">
             {intro}
           </p>
+        )}
+        {more && (
+          <More light className="mt-2 max-w-2xl">
+            <p className="text-sm leading-relaxed text-white/80 sm:text-base">{more}</p>
+          </More>
         )}
       </div>
     </section>

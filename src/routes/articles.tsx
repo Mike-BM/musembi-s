@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowRight, Calendar, Check, Clock, Search } from "lucide-react";
 import { PageHero, CtaBand, inputCls, btn } from "@/components/site/ui";
-import { Section } from "@/components/site/blocks";
+import { Section, More } from "@/components/site/blocks";
 import { useSite } from "@/lib/portal/context";
 import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -37,7 +37,8 @@ function ArticlesPage() {
       <PageHero
         eyebrow="Articles & Insights"
         title="Educational perspectives and practical guidance."
-        intro="Our Articles & Insights section shares educational perspectives, practical teaching and learning strategies, study and examination guidance, CBC/CBE discussions, research insights, professional-development ideas, digital-learning practices and environmental education."
+        intro="Practical ideas for learners, educators and professionals."
+        more="Our Articles & Insights section shares educational perspectives, practical teaching and learning strategies, study and examination guidance, CBC/CBE discussions, research insights, professional-development ideas, digital-learning practices and environmental education."
       />
       <Section>
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -68,13 +69,14 @@ function ArticlesPage() {
             {articles.length === 0 ? "New articles are being prepared. Please check back soon." : "No articles match your search."}
           </p>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
             {shown.map((a) => (
               <article key={a.slug} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-2xs transition-shadow hover:shadow-soft">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">{a.category}</p>
                 <h2 className="mt-3 font-display text-lg leading-snug text-primary-deep">{a.title}</h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                <ul className="mt-4 space-y-1.5 border-t border-border/50 pt-4 text-xs text-foreground/80">
+                <More label="Key points" className="mt-2">
+                <ul className="space-y-1.5 text-xs text-foreground/80">
                   {a.highlights.slice(0, 3).map((h) => (
                     <li key={h} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
@@ -82,7 +84,8 @@ function ArticlesPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 flex items-center justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground">
+                </More>
+                <div className="mt-3 flex items-center justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-3">
                     <span className="flex items-center gap-1"><Calendar className="h-3 w-3 text-gold" aria-hidden="true" />{a.publishedDate}</span>
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3 text-gold" aria-hidden="true" />{a.readTime}</span>

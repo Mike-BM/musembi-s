@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Send, Search, MessagesSquare, FileText, PenLine, CircleCheckBig } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/site/ui";
 import { Section } from "@/components/site/blocks";
 import { useSite } from "@/lib/portal/context";
 import { pageHead } from "@/lib/seo";
 
 const STEPS = [
-  { t: "Make an enquiry", d: "Contact us by phone, WhatsApp, email or the website enquiry form. Briefly describe the service you need, your objectives and preferred timeline." },
-  { t: "Initial review", d: "We review your enquiry to understand your needs and whether the request fits our service scope." },
-  { t: "Discuss requirements", d: "Where necessary, we arrange a consultation to clarify the assignment, intended audience, expected outputs, source materials and practical requirements." },
-  { t: "Receive a quotation", d: "We provide the proposed scope, deliverables, fee, estimated timeline and relevant terms. Work proceeds after the client approves the arrangement." },
-  { t: "Work and communication", d: "We undertake the agreed work and communicate through the agreed channel. Any material change in scope, timing or cost is discussed before additional work is undertaken." },
-  { t: "Review and completion", d: "The client reviews the agreed deliverables. Included corrections are handled according to the revision terms agreed before work begins, and final outputs are handed over." },
+  { icon: Send, t: "Make an enquiry", d: "Contact us by phone, WhatsApp, email or the website enquiry form. Briefly describe the service you need, your objectives and preferred timeline." },
+  { icon: Search, t: "Initial review", d: "We review your enquiry to understand your needs and whether the request fits our service scope." },
+  { icon: MessagesSquare, t: "Discuss requirements", d: "Where necessary, we arrange a consultation to clarify the assignment, intended audience, expected outputs, source materials and practical requirements." },
+  { icon: FileText, t: "Receive a quotation", d: "We provide the proposed scope, deliverables, fee, estimated timeline and relevant terms. Work proceeds after the client approves the arrangement." },
+  { icon: PenLine, t: "Work and communication", d: "We undertake the agreed work and communicate through the agreed channel. Any material change in scope, timing or cost is discussed before additional work is undertaken." },
+  { icon: CircleCheckBig, t: "Review and completion", d: "The client reviews the agreed deliverables. Included corrections are handled according to the revision terms agreed before work begins, and final outputs are handed over." },
 ];
 
 export const Route = createFileRoute("/how-it-works")({
@@ -32,9 +33,13 @@ function HowItWorks() {
         <ol className="mx-auto max-w-3xl space-y-4">
           {STEPS.map((s, i) => (
             <li key={s.t} className="flex gap-4 rounded-lg border border-border bg-card p-5 sm:p-6">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary font-display text-sm font-semibold text-primary-foreground">{i + 1}</span>
-              <div>
-                <h2 className="font-display text-lg text-primary-deep">{s.t}</h2>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                <s.icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-lg text-primary-deep">
+                  {i + 1}. {s.t}
+                </h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
               </div>
             </li>

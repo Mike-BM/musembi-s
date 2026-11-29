@@ -1,9 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight, Users, ClipboardCheck, Microscope, MonitorPlay, BookOpen, Briefcase, Leaf, Network,
+  Presentation, MessagesSquare, GraduationCap, UsersRound, Globe2, School,
+} from "lucide-react";
 import { PageHero, CtaBand, btn } from "@/components/site/ui";
-import { Section, Ticks, H3, Prose } from "@/components/site/blocks";
+import { Section, H3, Prose, More } from "@/components/site/blocks";
 import { TRAINING_AREAS } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
+
+/** One icon per training area, in the same order as TRAINING_AREAS. */
+const AREA_ICONS = [Users, ClipboardCheck, Microscope, MonitorPlay, BookOpen, Briefcase, Leaf, Network];
+
+const FORMATS = [
+  { t: "Workshops", icon: Presentation },
+  { t: "Seminars", icon: MessagesSquare },
+  { t: "Short courses", icon: GraduationCap },
+  { t: "Group sessions", icon: UsersRound },
+  { t: "Online learning", icon: Globe2 },
+  { t: "Institutional engagements", icon: School },
+];
 
 export const Route = createFileRoute("/training")({
   head: () =>
@@ -24,19 +39,37 @@ function TrainingPage() {
         intro="Musembi S. Educational Consultancy provides training and professional development support for learners, educators, institutions, professionals and community groups. Training is designed around participants’ needs and the objectives of the requesting organisation."
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <H3>Training areas</H3>
-            <Ticks className="mt-4" items={TRAINING_AREAS} />
-          </div>
-          <div>
-            <H3>Training formats</H3>
-            <Prose className="mt-4">
-              <p>
-                Depending on programme requirements, training may be delivered through workshops, seminars, short courses, group sessions, online learning or tailored institutional engagements. Programme objectives, content, participant numbers, delivery mode, duration, materials and fees are agreed before confirmation.
-              </p>
-            </Prose>
-          </div>
+        <H3>Training areas</H3>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TRAINING_AREAS.map((area, i) => {
+            const Icon = AREA_ICONS[i] ?? BookOpen;
+            return (
+              <li key={area} className="flex items-start gap-4 rounded-lg border border-border bg-card p-5 sm:flex-col">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-primary text-white">
+                  <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <span className="text-sm leading-relaxed text-foreground/85">{area}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-14">
+          <H3>Training formats</H3>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {FORMATS.map((f) => (
+              <li key={f.t} className="flex flex-col items-center gap-2 rounded-lg bg-secondary/70 p-4 text-center text-xs font-semibold text-primary-deep">
+                <f.icon className="h-6 w-6 text-gold" strokeWidth={1.5} aria-hidden="true" />
+                {f.t}
+              </li>
+            ))}
+          </ul>
+          <More label="How formats are agreed" className="mt-4">
+          <Prose className="text-sm">
+            <p>
+              Depending on programme requirements, training may be delivered through workshops, seminars, short courses, group sessions, online learning or tailored institutional engagements. Programme objectives, content, participant numbers, delivery mode, duration, materials and fees are agreed before confirmation.
+            </p>
+          </Prose>
+          </More>
         </div>
       </Section>
       <Section tone="soft">

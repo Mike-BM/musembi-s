@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Eye, Target, GraduationCap, BookOpen, Briefcase, Leaf, ShieldCheck, Users, Sprout } from "lucide-react";
 import { PageHero, CtaBand, SectionHeading } from "@/components/site/ui";
-import { Section, Prose, H3 } from "@/components/site/blocks";
+import { Section, Prose, H3, More } from "@/components/site/blocks";
 import { VALUES } from "@/lib/site";
 import founderImg from "@/assets/samuel-musembi.jpg";
 import { pageHead } from "@/lib/seo";
@@ -16,10 +17,10 @@ export const Route = createFileRoute("/about")({
 });
 
 const CREDENTIALS = [
-  { t: "Academic qualification", d: "Bachelor of Education (Arts) in Kiswahili and Geography, Second Class Honours (Upper Division), Machakos University (Class of 2026). Trained in pedagogy, curriculum implementation, lesson planning, learner assessment, classroom management, educational research and inclusive, learner-centred instruction." },
-  { t: "Teaching and educational practice", d: "Kiswahili, Geography and Social Studies educator with practical teaching experience across senior and junior school institutions in Kenya, specialising in Competency-Based Education (CBE/CBC) and ICT-integrated teaching." },
-  { t: "Consultancy leadership (3+ years)", d: "Leads Musembi S. Educational Consultancy in delivering personalised tuition and learning support, teacher professional development, ethical research and academic guidance, English–Kiswahili and Kiswahili–English translation, professional documentation, professional development and educational resource development." },
-  { t: "Community and environmental engagement", d: "Advocates for environmental awareness, conservation learning, climate change and resilient education, waste-management awareness and community sustainability initiatives that support responsible citizenship and community development." },
+  { icon: GraduationCap, t: "Academic qualification", d: "Bachelor of Education (Arts) in Kiswahili and Geography, Second Class Honours (Upper Division), Machakos University (Class of 2026). Trained in pedagogy, curriculum implementation, lesson planning, learner assessment, classroom management, educational research and inclusive, learner-centred instruction." },
+  { icon: BookOpen, t: "Teaching and educational practice", d: "Kiswahili, Geography and Social Studies educator with practical teaching experience across senior and junior school institutions in Kenya, specialising in Competency-Based Education (CBE/CBC) and ICT-integrated teaching." },
+  { icon: Briefcase, t: "Consultancy leadership (3+ years)", d: "Leads Musembi S. Educational Consultancy in delivering personalised tuition and learning support, teacher professional development, ethical research and academic guidance, English–Kiswahili and Kiswahili–English translation, professional documentation, professional development and educational resource development." },
+  { icon: Leaf, t: "Community and environmental engagement", d: "Advocates for environmental awareness, conservation learning, climate change and resilient education, waste-management awareness and community sustainability initiatives that support responsible citizenship and community development." },
 ];
 
 function AboutPage() {
@@ -32,14 +33,18 @@ function AboutPage() {
           <Prose>
             <h2 className="font-display text-2xl text-primary-deep">Who we are</h2>
             <p>We provide educational and professional services that respond to the needs of learners, educators, researchers, professionals, institutions and communities. Our work brings together learning support, educational consultancy, mentorship, research guidance, professional development, language services and practical educational resources.</p>
-            <p>We view education as more than the acquisition of certificates or examination results. It is a foundation for personal growth, social progress and sustainable development. We therefore encourage critical thinking, creativity, confidence, ethical leadership, digital competence, practical skills and lifelong learning.</p>
+            <More>
+              <p>We view education as more than the acquisition of certificates or examination results. It is a foundation for personal growth, social progress and sustainable development. We therefore encourage critical thinking, creativity, confidence, ethical leadership, digital competence, practical skills and lifelong learning.</p>
+            </More>
           </Prose>
           <div className="space-y-6">
             <div className="rounded-lg border border-border bg-card p-6">
+              <Eye className="mb-3 h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <H3>Our vision</H3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">To inspire and equip learners, educators, professionals and institutions to excel in the 21st century through knowledge, skills and purposeful guidance.</p>
             </div>
             <div className="rounded-lg border border-border bg-card p-6">
+              <Target className="mb-3 h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <H3>Our mission</H3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">To deliver high-quality, accessible and innovative educational and professional services that empower learners, educators, professionals and institutions through learning, mentorship, consultancy and support.</p>
             </div>
@@ -86,7 +91,9 @@ function AboutPage() {
                 <h2 className="font-display text-2xl text-primary-deep">Founder and leadership</h2>
                 <p className="mt-1 text-sm font-semibold text-primary">Samuel Musembi · Founder and Director/CEO</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Samuel Musembi is the Founder and Director/CEO of Musembi S. Educational Consultancy. He provides leadership and direction for the Consultancy’s work and its commitment to educational support, mentorship, research, professional services and responsible practice.</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">With over three years of experience offering educational, linguistic and professional services, he brings together classroom teaching experience, Competency-Based Education (CBE/CBC) practice, data-driven research support, technical writing and bilingual communication. His approach is grounded in the belief that education should go beyond syllabus coverage to build measurable understanding, digital competence, critical thinking and lifelong capabilities.</p>
+                <More className="mt-2">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">With over three years of experience offering educational, linguistic and professional services, he brings together classroom teaching experience, Competency-Based Education (CBE/CBC) practice, data-driven research support, technical writing and bilingual communication. His approach is grounded in the belief that education should go beyond syllabus coverage to build measurable understanding, digital competence, critical thinking and lifelong capabilities.</p>
+                </More>
               </div>
             </div>
           </div>
@@ -95,11 +102,14 @@ function AboutPage() {
 
       <Section tone="soft">
         <SectionHeading eyebrow="Credentials & experience" title="Experience behind the work" />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
           {CREDENTIALS.map((c) => (
             <div key={c.t} className="rounded-lg border border-border bg-card p-6">
+              <c.icon className="mb-3 h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="font-display text-lg text-primary-deep">{c.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.d}</p>
+              <More className="mt-1">
+                <p className="text-sm leading-relaxed text-muted-foreground">{c.d}</p>
+              </More>
             </div>
           ))}
         </div>
@@ -107,15 +117,18 @@ function AboutPage() {
 
       <Section>
         <SectionHeading eyebrow="Professional standards" title="Safeguarding, inclusion and responsible practice" />
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid items-start gap-4 md:grid-cols-3">
           {[
-            { t: "Safeguarding and learner well-being", d: "The dignity, safety and well-being of learners are important to us. We seek to maintain respectful learning environments, appropriate professional boundaries and responsible communication. Where activities involve children, young people or other vulnerable learners, applicable safeguarding and child-protection requirements are observed." },
-            { t: "Inclusion and equal opportunity", d: "We value fairness, dignity and equal opportunity. We respect diversity and seek to make our services accessible and responsive to different educational needs and circumstances. Clients may inform us of reasonable access or learning-support needs when making an enquiry." },
-            { t: "Responsible environmental practice", d: "Environmental and community activities are planned with attention to safety, appropriate permissions, supervision and relevant precautions. Hazardous waste, chemicals, sharp objects and contaminated materials are handled only by competent persons using appropriate protective measures." },
+            { icon: ShieldCheck, t: "Safeguarding and learner well-being", d: "The dignity, safety and well-being of learners are important to us. We seek to maintain respectful learning environments, appropriate professional boundaries and responsible communication. Where activities involve children, young people or other vulnerable learners, applicable safeguarding and child-protection requirements are observed." },
+            { icon: Users, t: "Inclusion and equal opportunity", d: "We value fairness, dignity and equal opportunity. We respect diversity and seek to make our services accessible and responsive to different educational needs and circumstances. Clients may inform us of reasonable access or learning-support needs when making an enquiry." },
+            { icon: Sprout, t: "Responsible environmental practice", d: "Environmental and community activities are planned with attention to safety, appropriate permissions, supervision and relevant precautions. Hazardous waste, chemicals, sharp objects and contaminated materials are handled only by competent persons using appropriate protective measures." },
           ].map((c) => (
             <div key={c.t} className="rounded-lg border border-border bg-card p-6">
+              <c.icon className="mb-3 h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="font-display text-lg text-primary-deep">{c.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.d}</p>
+              <More className="mt-1">
+                <p className="text-sm leading-relaxed text-muted-foreground">{c.d}</p>
+              </More>
             </div>
           ))}
         </div>
