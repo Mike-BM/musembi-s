@@ -1,0 +1,14 @@
+{
+  "contact": {},
+  "services": {
+    "curriculum-cbc-cbe": {
+      "title": "Curriculum, CBE and assessment support",
+      "summary": "Support in curriculum implementation, Competency-Based Education (CBE), assessment practices and instructional improvement, with an emphasis on practical understanding and application.",
+      "deliverables": [
+        "Curriculum implementation support  CBE guidance",
+        "Assessment practices",
+        "Instructional improvement"
+      ]
+    }
+  }
+}
