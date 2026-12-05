@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "academic-voice-clarity",
+    "category": "Academic Writing",
+    "title": "Finding an Academic Voice Without Sacrificing Clarity",
+    "excerpt": "Scholarly prose does not require unnecessary jargon. Learn how to write with intellectual rigor while keeping your arguments accessible and precise.",
+    "readTime": "5 min read",
+    "publishedDate": "October 2026",
+    "highlights": [
+      "Pruning nominalizations and unnecessary passive constructions",
+      "Using signposting to guide the reader through complex arguments",
+      "Balancing original critical voice with cited literature evidence"
+    ]
+  },
+  {
+    "slug": "research-question-formulation",
+    "category": "Research Methodology",
+    "title": "How to Frame a Researchable Question for Your Postgraduate Thesis",
+    "excerpt": "A practical guide to moving from a broad topic of interest to a focused, defensible research problem that satisfies academic review boards.",
+    "readTime": "6 min read",
+    "publishedDate": "October 2026",
+    "highlights": [
+      "The 'FINER' criteria: Feasible, Interesting, Novel, Ethical, and Relevant",
+      "Common pitfalls: Questions that are too broad, purely descriptive, or untestable",
+      "Mapping research objectives directly to methodological instruments"
+    ]
+  },
+  {
+    "slug": "academic-cv-vs-resume",
+    "category": "Career & Documentation",
+    "title": "Structuring an Academic CV: What Selection Committees Look for First",
+    "excerpt": "Whether applying for university positions, fellowships, or doctoral admissions, your CV must follow established scholarly conventions.",
+    "readTime": "7 min read",
+    "publishedDate": "October 2026",
+    "highlights": [
+      "Standard ordering: Education, Research, Teaching, Publications, Grants",
+      "How to cite forthcoming and in-review papers ethically",
+      "Formatting for readability across international scholarship panels"
+    ]
+  },
+  {
+    "slug": "referencing-systems-overview",
+    "category": "Academic Writing",
+    "title": "Navigating Referencing Systems: APA 7th, Harvard, and Chicago",
+    "excerpt": "Understanding the philosophical differences and technical nuances among major citation conventions, and why consistency protects your academic integrity.",
+    "readTime": "5 min read",
+    "publishedDate": "September 2026",
+    "highlights": [
+      "Author-date systems vs. numerical footnote conventions",
+      "Digital Object Identifiers (DOIs) and modern online source referencing",
+      "Common bibliographic errors caught by university plagiarism checkers"
+    ]
+  },
+  {
+    "slug": "concept-notes-persuasion",
+    "category": "Research Methodology",
+    "title": "Key Elements of a Persuasive Project Concept Note",
+    "excerpt": "Before writing a 40-page grant proposal, decision-makers review a 3-page concept note. Here is how to make those three pages count.",
+    "readTime": "8 min read",
+    "publishedDate": "September 2026",
+    "highlights": [
+      "Articulating the core problem in the first two paragraphs",
+      "Defining realistic, measurable project milestones and beneficiaries",
+      "Establishing organizational credibility and risk mitigation upfront"
+    ]
+  },
+  {
+    "slug": "sustainable-study-routines",
+    "category": "Study Skills",
+    "title": "Building Sustainable Study Routines for Working Professionals",
+    "excerpt": "Balancing full-time employment with postgraduate coursework or professional examinations requires intentional calendar design and energy management.",
+    "readTime": "4 min read",
+    "publishedDate": "August 2026",
+    "highlights": [
+      "Time-blocking deep work intervals around peak cognitive energy",
+      "The 'Minimum Viable Study Session' technique for demanding workweeks",
+      "Setting non-negotiable boundaries with personal and professional commitments"
+    ]
+  }
+]
