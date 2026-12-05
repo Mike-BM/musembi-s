@@ -1,18 +1,5 @@
 [
   {
-    "slug": "academic-voice-clarity",
-    "category": "Academic Writing",
-    "title": "Finding an Academic Voice Without Sacrificing Clarity",
-    "excerpt": "Scholarly prose does not require unnecessary jargon. Learn how to write with intellectual rigor while keeping your arguments accessible and precise.",
-    "readTime": "5 min read",
-    "publishedDate": "October 2026",
-    "highlights": [
-      "Pruning nominalizations and unnecessary passive constructions",
-      "Using signposting to guide the reader through complex arguments",
-      "Balancing original critical voice with cited literature evidence"
-    ]
-  },
-  {
     "slug": "research-question-formulation",
     "category": "Research Methodology",
     "title": "How to Frame a Researchable Question for Your Postgraduate Thesis",
@@ -23,6 +10,19 @@
       "The 'FINER' criteria: Feasible, Interesting, Novel, Ethical, and Relevant",
       "Common pitfalls: Questions that are too broad, purely descriptive, or untestable",
       "Mapping research objectives directly to methodological instruments"
+    ]
+  },
+  {
+    "slug": "academic-voice-clarity",
+    "category": "Academic Writing",
+    "title": "Finding an Academic Voice Without Sacrificing Clarity",
+    "excerpt": "Scholarly prose does not require unnecessary jargon. Learn how to write with intellectual rigor while keeping your arguments accessible and precise.",
+    "readTime": "5 min read",
+    "publishedDate": "October 2026",
+    "highlights": [
+      "Pruning nominalizations and unnecessary passive constructions",
+      "Using signposting to guide the reader through complex arguments",
+      "Balancing original critical voice with cited literature evidence"
     ]
   },
   {
