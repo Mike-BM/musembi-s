@@ -1,18 +1,5 @@
 [
   {
-    "slug": "research-question-formulation",
-    "category": "Research Methodology",
-    "title": "How to Frame a Researchable Question for Your Postgraduate Thesis",
-    "excerpt": "A practical guide to moving from a broad topic of interest to a focused, defensible research problem that satisfies academic review boards.",
-    "readTime": "6 min read",
-    "publishedDate": "October 2026",
-    "highlights": [
-      "The 'FINER' criteria: Feasible, Interesting, Novel, Ethical, and Relevant",
-      "Common pitfalls: Questions that are too broad, purely descriptive, or untestable",
-      "Mapping research objectives directly to methodological instruments"
-    ]
-  },
-  {
     "slug": "academic-voice-clarity",
     "category": "Academic Writing",
     "title": "Finding an Academic Voice Without Sacrificing Clarity",
@@ -23,6 +10,19 @@
       "Pruning nominalizations and unnecessary passive constructions",
       "Using signposting to guide the reader through complex arguments",
       "Balancing original critical voice with cited literature evidence"
+    ]
+  },
+  {
+    "slug": "research-question-formulation",
+    "category": "Research Methodology",
+    "title": "How to Frame a Researchable Question for Your Postgraduate Thesis",
+    "excerpt": "A practical guide to moving from a broad topic of interest to a focused, defensible research problem that satisfies academic review boards.",
+    "readTime": "6 min read",
+    "publishedDate": "October 2026",
+    "highlights": [
+      "The 'FINER' criteria: Feasible, Interesting, Novel, Ethical, and Relevant",
+      "Common pitfalls: Questions that are too broad, purely descriptive, or untestable",
+      "Mapping research objectives directly to methodological instruments"
     ]
   },
   {
