@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight, MapPin, Phone, Clock, BookOpen, Users, Microscope, Briefcase, School, MessageSquare,
 } from "lucide-react";
-import { HeroArt, Scene, type SceneName } from "@/components/site/art";
+import { Scene, type SceneName } from "@/components/site/art";
+import heroImg from "@/assets/hero.jpg";
 import { AUDIENCES, BRAND } from "@/lib/site";
 import { useSite } from "@/lib/portal/context";
 import { btn, SectionHeading, CtaBand, WhatsAppIcon } from "@/components/site/ui";
@@ -82,7 +83,14 @@ function Home() {
 
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lift">
-              <HeroArt />
+              <img
+                src={heroImg}
+                alt="A consultant guiding a researcher through a document during a mentoring session"
+                width={1280}
+                height={1536}
+                fetchPriority="high"
+                className="aspect-[4/3] w-full object-cover object-[50%_28%]"
+              />
               <ul className="space-y-3 p-5 text-sm text-muted-foreground sm:p-6">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
