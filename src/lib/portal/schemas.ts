@@ -8,7 +8,7 @@ import type { Article, Publication } from "@/lib/site";
 export const ARTICLE_CATEGORIES = [
   "Teaching & Learning",
   "Study & Examination Guidance",
-  "CBC/CBE",
+  "CBE",
   "Research Methodology",
   "Academic Writing",
   "Career & Documentation",

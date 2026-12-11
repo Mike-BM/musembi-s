@@ -11,7 +11,7 @@ export const Route = createFileRoute("/articles")({
   head: () =>
     pageHead({
       title: "Articles & Insights",
-      description: "Educational perspectives, teaching and learning strategies, study and examination guidance, CBC/CBE discussions, research insights and digital-learning practices.",
+      description: "Educational perspectives, teaching and learning strategies, study and examination guidance, CBE discussions, research insights and digital-learning practices.",
       path: "/articles",
     }),
   component: ArticlesPage,
@@ -38,7 +38,7 @@ function ArticlesPage() {
         eyebrow="Articles & Insights"
         title="Educational perspectives and practical guidance."
         intro="Practical ideas for learners, educators and professionals."
-        more="Our Articles & Insights section shares educational perspectives, practical teaching and learning strategies, study and examination guidance, CBC/CBE discussions, research insights, professional-development ideas, digital-learning practices and environmental education."
+        more="Our Articles & Insights section shares educational perspectives, practical teaching and learning strategies, study and examination guidance, CBE discussions, research insights, professional-development ideas, digital-learning practices and environmental education."
       />
       <Section>
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">

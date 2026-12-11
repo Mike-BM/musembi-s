@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services")({
   head: () =>
     pageHead({
       title: "Services",
-      description: "Educational consultancy, tuition, mentorship, teacher support, CBC/CBE, research, career, language, digital learning, workshops, projects and environmental education.",
+      description: "Educational consultancy, tuition, mentorship, teacher support, CBE, research, career, language, digital learning, workshops, projects and environmental education.",
       path: "/services",
     }),
   component: ServicesPage,

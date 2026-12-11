@@ -30,7 +30,7 @@ describe("Final website brief: content", () => {
       "Tuition and learning support",
       "Mentorship and guidance",
       "Teacher support and professional development",
-      "Curriculum, CBC/CBE and assessment support",
+      "Curriculum, CBE and assessment support",
       "Research and academic support",
       "Career and professional services",
       "Language services",

@@ -240,6 +240,10 @@ export function SiteFooter() {
               <span>{CONTACT.location}</span>
             </li>
             <li className="flex items-start gap-2.5">
+              <Mail className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+              <span>{CONTACT.postalAddress}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
               <Clock className="h-4 w-4 shrink-0 text-gold mt-0.5" />
               <span className="text-xs text-white/70">Official public operating hours: {CONTACT.availability}</span>
             </li>

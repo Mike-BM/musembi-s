@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 
 const WHAT_WE_DO = [
   { slug: "tuition-learning-support", t: "Tuition and learner support", d: "Online and in-person tuition, revision, remedial learning, study skills and academic mentorship." },
-  { slug: "teacher-support", t: "Teacher development and CBC/CBE support", d: "Professional learning, lesson planning, curriculum implementation, assessment and instructional improvement." },
+  { slug: "teacher-support", t: "Teacher development and CBE support", d: "Professional learning, lesson planning, curriculum implementation, assessment and instructional improvement." },
   { slug: "educational-consultancy", t: "Educational consultancy", d: "Guidance and advisory support for learners, educators, parents, schools and institutions." },
   { slug: "research-academic-support", t: "Research and academic support", d: "Research-methodology guidance, data support, editing, proofreading and responsible academic development." },
   { slug: "language-services", t: "Professional and language services", d: "CVs, professional documents, English–Kiswahili and Kiswahili–English translation, editing and proofreading." },

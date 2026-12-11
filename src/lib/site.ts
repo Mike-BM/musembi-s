@@ -86,10 +86,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "curriculum-cbc-cbe",
-    title: "Curriculum, CBC/CBE and assessment support",
+    title: "Curriculum, CBE and assessment support",
     category: "Consultancy & Curriculum",
-    summary: "Support in curriculum implementation, Competency-Based Curriculum (CBC), Competency-Based Education (CBE), assessment practices and instructional improvement, with an emphasis on practical understanding and application.",
-    deliverables: ["Curriculum implementation support", "CBC and CBE guidance", "Assessment practices", "Instructional improvement"],
+    summary: "Support in curriculum implementation, Competency-Based Education (CBE), assessment practices and instructional improvement, with an emphasis on practical understanding and application.",
+    deliverables: ["Curriculum implementation support", "CBE guidance", "Assessment practices", "Instructional improvement"],
     audience: "Teachers, schools and learning institutions",
     icon: ClipboardCheck,
   },
@@ -188,7 +188,7 @@ export const AUDIENCES = [
 
 export const TRAINING_AREAS = [
   "Teacher professional development, pedagogy and instructional improvement.",
-  "Lesson planning, curriculum and assessment, including CBC/CBE.",
+  "Lesson planning, curriculum and assessment, including Competency-Based Education (CBE).",
   "Research skills, research methodology and evidence-informed practice.",
   "Digital literacy, educational technology and digital learning.",
   "Academic skills, study strategies and learner development.",
@@ -202,7 +202,7 @@ export type Article = {
   category:
     | "Teaching & Learning"
     | "Study & Examination Guidance"
-    | "CBC/CBE"
+    | "CBE"
     | "Research Methodology"
     | "Academic Writing"
     | "Career & Documentation"
@@ -317,15 +317,15 @@ export type Publication = {
 export const INITIAL_PUBLICATIONS: Publication[] = [
   {
     id: "pub-cbc-cbe-manual-2026",
-    title: "Competency-Based Curriculum (CBC) & CBE Implementation Advisory Manual",
+    title: "Competency-Based Education (CBE) Implementation Advisory Manual",
     category: "Training Manual",
     publishedDate: "October 2026",
     readTimeOrPages: "48 pages",
     fileFormat: "PDF",
     fileSize: "2.4 MB",
     description: "An operational facilitation and benchmarking manual for junior and senior school educators, curriculum leaders, and institutional administrators in Kenya.",
-    topics: ["CBC Core Competencies", "Formative Assessment Rubrics", "Pedagogical Material Localization"],
-    subject: "CBC/CBE",
+    topics: ["CBE Core Competencies", "Formative Assessment Rubrics", "Pedagogical Material Localization"],
+    subject: "CBE",
     level: "Junior & Senior School",
     audience: "Educators",
   },
