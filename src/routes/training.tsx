@@ -6,6 +6,7 @@ import {
 import { PageHero, CtaBand, btn } from "@/components/site/ui";
 import { Section, H3, Prose, More } from "@/components/site/blocks";
 import { TRAINING_AREAS } from "@/lib/site";
+import { PHOTOS } from "@/lib/photos";
 import { pageHead } from "@/lib/seo";
 
 /** One icon per training area, in the same order as TRAINING_AREAS. */
@@ -39,6 +40,24 @@ function TrainingPage() {
         intro="Musembi S. Educational Consultancy provides training and professional development support for learners, educators, institutions, professionals and community groups. Training is designed around participants’ needs and the objectives of the requesting organisation."
       />
       <Section>
+        <div className="mb-12 grid gap-4 sm:grid-cols-2">
+          <img
+            src={PHOTOS.workshops}
+            alt="A facilitator leading a workshop around a table"
+            loading="lazy"
+            width={900}
+            height={300}
+            className="aspect-[2/1] w-full rounded-lg border border-border object-cover object-[50%_35%]"
+          />
+          <img
+            src={PHOTOS.lifelong}
+            alt="Adult learners writing in a classroom"
+            loading="lazy"
+            width={900}
+            height={300}
+            className="aspect-[2/1] w-full rounded-lg border border-border object-cover object-[50%_35%]"
+          />
+        </div>
         <H3>Training areas</H3>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRAINING_AREAS.map((area, i) => {

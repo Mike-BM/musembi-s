@@ -4,6 +4,7 @@ import { PageHero, CtaBand, SectionHeading } from "@/components/site/ui";
 import { Section, Prose, H3, More } from "@/components/site/blocks";
 import { VALUES } from "@/lib/site";
 import founderImg from "@/assets/samuel-musembi.jpg";
+import { PHOTOS } from "@/lib/photos";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -36,6 +37,14 @@ function AboutPage() {
             <More>
               <p>We view education as more than the acquisition of certificates or examination results. It is a foundation for personal growth, social progress and sustainable development. We therefore encourage critical thinking, creativity, confidence, ethical leadership, digital competence, practical skills and lifelong learning.</p>
             </More>
+            <img
+              src={PHOTOS.guidedStudy}
+              alt="A teacher guiding learners through a textbook in a library"
+              loading="lazy"
+              width={1400}
+              height={788}
+              className="mt-6 aspect-video w-full rounded-lg border border-border object-cover"
+            />
           </Prose>
           <div className="space-y-6">
             <div className="rounded-lg border border-border bg-card p-6">
@@ -74,6 +83,14 @@ function AboutPage() {
             <p>We begin by listening and understanding the client’s needs and intended outcomes. We then agree on the scope of work, deliverables, timeline and fee before work starts. We value clear communication, confidentiality, collaboration and responsible use of information.</p>
             <h2 className="pt-4 font-display text-2xl text-primary-deep">Where we operate</h2>
             <p>The Consultancy is based in Kikima Town, Mbooni West Sub-County, Makueni County, Kenya. Services may be delivered in person by arrangement, online and through appropriate institutional or community partnerships. Support outside Kenya may be arranged where suitable and legally permitted.</p>
+            <img
+              src={PHOTOS.partnerships}
+              alt="Partnerships: a handshake between professionals, with colleagues smiling behind"
+              loading="lazy"
+              width={704}
+              height={388}
+              className="mt-2 w-full rounded-lg border border-border object-cover"
+            />
           </Prose>
           <div className="overflow-hidden rounded-lg border border-border bg-card">
             <div className="grid gap-0 sm:grid-cols-[14rem_1fr]">

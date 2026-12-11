@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight, MapPin, Phone, Clock, BookOpen, Users, Microscope, Briefcase, School, MessageSquare,
 } from "lucide-react";
-import { Scene, type SceneName } from "@/components/site/art";
 import heroImg from "@/assets/hero.jpg";
+import { SERVICE_PHOTOS, PHOTOS } from "@/lib/photos";
 import { AUDIENCES, BRAND } from "@/lib/site";
 import { useSite } from "@/lib/portal/context";
 import { btn, SectionHeading, CtaBand, WhatsAppIcon } from "@/components/site/ui";
@@ -22,14 +22,14 @@ export const Route = createFileRoute("/")({
 });
 
 const WHAT_WE_DO = [
-  { art: "tuition", t: "Tuition and learner support", d: "Online and in-person tuition, revision, remedial learning, study skills and academic mentorship." },
-  { art: "teaching", t: "Teacher development and CBC/CBE support", d: "Professional learning, lesson planning, curriculum implementation, assessment and instructional improvement." },
-  { art: "consultancy", t: "Educational consultancy", d: "Guidance and advisory support for learners, educators, parents, schools and institutions." },
-  { art: "research", t: "Research and academic support", d: "Research-methodology guidance, data support, editing, proofreading and responsible academic development." },
-  { art: "language", t: "Professional and language services", d: "CVs, professional documents, English–Kiswahili and Kiswahili–English translation, editing and proofreading." },
-  { art: "digital", t: "Digital learning and educational resources", d: "ICT-integrated learning, digital literacy, e-learning support and educational content." },
-  { art: "environment", t: "Environmental education", d: "Conservation awareness, climate resilience learning and community sustainability initiatives." },
-] satisfies { art: SceneName; t: string; d: string }[];
+  { slug: "tuition-learning-support", t: "Tuition and learner support", d: "Online and in-person tuition, revision, remedial learning, study skills and academic mentorship." },
+  { slug: "teacher-support", t: "Teacher development and CBC/CBE support", d: "Professional learning, lesson planning, curriculum implementation, assessment and instructional improvement." },
+  { slug: "educational-consultancy", t: "Educational consultancy", d: "Guidance and advisory support for learners, educators, parents, schools and institutions." },
+  { slug: "research-academic-support", t: "Research and academic support", d: "Research-methodology guidance, data support, editing, proofreading and responsible academic development." },
+  { slug: "language-services", t: "Professional and language services", d: "CVs, professional documents, English–Kiswahili and Kiswahili–English translation, editing and proofreading." },
+  { slug: "digital-learning", t: "Digital learning and educational resources", d: "ICT-integrated learning, digital literacy, e-learning support and educational content." },
+  { slug: "environmental-education", t: "Environmental education", d: "Conservation awareness, climate resilience learning and community sustainability initiatives." },
+];
 
 /** One icon per audience, in the same order as AUDIENCES. */
 const AUDIENCE_ICONS = [BookOpen, Users, Microscope, Briefcase, School];
@@ -115,7 +115,14 @@ function Home() {
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {WHAT_WE_DO.map((w) => (
             <Link key={w.t} to="/services" className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <Scene name={w.art} className="aspect-[8/5] border-b border-border/60" />
+              <img
+                src={SERVICE_PHOTOS[w.slug]}
+                alt=""
+                loading="lazy"
+                width={900}
+                height={563}
+                className="aspect-[8/5] w-full border-b border-border/60 object-cover object-[50%_30%]"
+              />
               <div className="p-3 sm:p-5">
                 <h3 className="font-display text-sm leading-snug sm:text-lg text-primary-deep group-hover:text-primary">{w.t}</h3>
                 <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground sm:block">{w.d}</p>
@@ -165,11 +172,21 @@ function Home() {
       </Section>
 
       <Section>
-        <div className="mx-auto max-w-3xl text-center">
-          <SectionHeading align="center" eyebrow="Our commitment" title="Education that is meaningful, inclusive and practical" />
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            We believe education should be meaningful, inclusive, practical and responsive to a changing world. We promote critical thinking, creativity, confidence, digital competence, responsible citizenship and lifelong learning.
-          </p>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <img
+            src={PHOTOS.learningTogether}
+            alt="A teacher and learners working together over books and a laptop in a school library"
+            loading="lazy"
+            width={1400}
+            height={788}
+            className="aspect-video w-full rounded-xl border border-border object-cover shadow-soft"
+          />
+          <div>
+            <SectionHeading eyebrow="Our commitment" title="Education that is meaningful, inclusive and practical" />
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+              We believe education should be meaningful, inclusive, practical and responsive to a changing world. We promote critical thinking, creativity, confidence, digital competence, responsible citizenship and lifelong learning.
+            </p>
+          </div>
         </div>
       </Section>
 

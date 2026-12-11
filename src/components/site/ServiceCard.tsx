@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { Service } from "@/lib/site";
 import { Scene, type SceneName } from "./art";
 import { More, Ticks } from "./blocks";
+import { SERVICE_PHOTOS } from "@/lib/photos";
 
 const SERVICE_ART: Record<string, SceneName> = {
   "educational-consultancy": "consultancy",
@@ -26,10 +27,21 @@ export function ServiceCard({ service }: { service: Service }) {
       {/* Phones: small picture beside the title. Larger screens: picture on top. */}
       <div className="flex items-center gap-4 p-4 pb-0 sm:block sm:p-0">
         <div className="w-24 shrink-0 overflow-hidden rounded-md sm:w-full sm:rounded-none">
-          <Scene
-            name={SERVICE_ART[service.slug] ?? "consultancy"}
-            className="aspect-[8/5] sm:aspect-[2/1]"
-          />
+          {SERVICE_PHOTOS[service.slug] ? (
+            <img
+              src={SERVICE_PHOTOS[service.slug]}
+              alt=""
+              loading="lazy"
+              width={900}
+              height={300}
+              className="aspect-[8/5] w-full object-cover object-[50%_30%] sm:aspect-[2/1]"
+            />
+          ) : (
+            <Scene
+              name={SERVICE_ART[service.slug] ?? "consultancy"}
+              className="aspect-[8/5] sm:aspect-[2/1]"
+            />
+          )}
         </div>
         <h3 className="font-display text-lg font-normal leading-snug text-primary-deep sm:px-5 sm:pt-5">
           {service.title}
