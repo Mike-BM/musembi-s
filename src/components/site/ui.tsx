@@ -88,12 +88,15 @@ export function PageHero({
   title,
   intro,
   more,
+  wide,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
   /** Extra introduction shown when the visitor asks for it. */
   more?: ReactNode;
+  /** Let the heading and introduction use more of the page width. */
+  wide?: boolean;
 }) {
   return (
     <section className="relative border-b border-border/40 bg-primary-deep text-primary-foreground">
@@ -102,11 +105,11 @@ export function PageHero({
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
           <span>{eyebrow}</span>
         </p>
-        <h1 className="mt-3.5 max-w-3xl font-display text-3xl font-normal leading-[1.18] sm:text-4xl lg:text-5xl animate-rise text-white">
+        <h1 className={cn("mt-3.5 font-display text-3xl font-normal leading-[1.18] sm:text-4xl lg:text-5xl animate-rise text-white", wide ? "max-w-5xl" : "max-w-3xl")}>
           {title}
         </h1>
         {intro && (
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 animate-rise">
+          <p className={cn("mt-4 text-base sm:text-lg leading-relaxed text-white/80 animate-rise", wide ? "max-w-4xl" : "max-w-2xl")}>
             {intro}
           </p>
         )}

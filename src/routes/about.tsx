@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Eye, Target, GraduationCap, BookOpen, Briefcase, Leaf, ShieldCheck, Users, Sprout } from "lucide-react";
-import { PageHero, CtaBand, SectionHeading } from "@/components/site/ui";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Eye, Target, ShieldCheck, Users, Sprout, ArrowRight } from "lucide-react";
+import { PageHero, CtaBand, SectionHeading, btn } from "@/components/site/ui";
 import { Section, Prose, H3, More } from "@/components/site/blocks";
 import { VALUES } from "@/lib/site";
+import { CREDENTIALS } from "@/lib/founder";
 import founderImg from "@/assets/samuel-musembi.jpg";
 import { PHOTOS } from "@/lib/photos";
 import { pageHead } from "@/lib/seo";
@@ -16,13 +17,6 @@ export const Route = createFileRoute("/about")({
     }),
   component: AboutPage,
 });
-
-const CREDENTIALS = [
-  { icon: GraduationCap, t: "Academic qualification", d: "Bachelor of Education (Arts) in Kiswahili and Geography, Second Class Honours (Upper Division), Machakos University (Class of 2026). Trained in pedagogy, curriculum implementation, lesson planning, learner assessment, classroom management, educational research and inclusive, learner-centred instruction." },
-  { icon: BookOpen, t: "Teaching and educational practice", d: "Kiswahili, Geography and Social Studies educator with practical teaching experience across senior and junior school institutions in Kenya, specialising in Competency-Based Education (CBE) and ICT-integrated teaching." },
-  { icon: Briefcase, t: "Consultancy leadership (3+ years)", d: "Leads Musembi S. Educational Consultancy in delivering personalised tuition and learning support, teacher professional development, ethical research and academic guidance, English–Kiswahili and Kiswahili–English translation, professional documentation, professional development and educational resource development." },
-  { icon: Leaf, t: "Community and environmental engagement", d: "Advocates for environmental awareness, conservation learning, climate change and resilient education, waste-management awareness and community sustainability initiatives that support responsible citizenship and community development." },
-];
 
 function AboutPage() {
   return (
@@ -77,7 +71,7 @@ function AboutPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid items-start gap-10 lg:grid-cols-2">
           <Prose>
             <h2 className="font-display text-2xl text-primary-deep">Our approach</h2>
             <p>We begin by listening and understanding the client’s needs and intended outcomes. We then agree on the scope of work, deliverables, timeline and fee before work starts. We value clear communication, confidentiality, collaboration and responsible use of information.</p>
@@ -89,7 +83,7 @@ function AboutPage() {
               loading="lazy"
               width={704}
               height={388}
-              className="mt-2 w-full rounded-lg border border-border object-cover"
+              className="mt-6 h-auto w-full max-w-sm rounded-xl border border-border object-cover shadow-xs"
             />
           </Prose>
           <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -108,9 +102,10 @@ function AboutPage() {
                 <h2 className="font-display text-2xl text-primary-deep">Founder and leadership</h2>
                 <p className="mt-1 text-sm font-semibold text-primary">Samuel Musembi · Founder and Director/CEO</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Samuel Musembi is the Founder and Director/CEO of Musembi S. Educational Consultancy. He provides leadership and direction for the Consultancy’s work and its commitment to educational support, mentorship, research, professional services and responsible practice.</p>
-                <More className="mt-2">
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">With over three years of experience offering educational, linguistic and professional services, he brings together classroom teaching experience, Competency-Based Education (CBE) practice, data-driven research support, technical writing and bilingual communication. His approach is grounded in the belief that education should go beyond syllabus coverage to build measurable understanding, digital competence, critical thinking and lifelong capabilities.</p>
-                </More>
+                <Link to="/founder" className={`${btn.text} mt-4`}>
+                  <span>Read more</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>

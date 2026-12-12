@@ -35,6 +35,7 @@ function TrainingPage() {
   return (
     <>
       <PageHero
+        wide
         eyebrow="Training"
         title="Learning that builds practical knowledge, confidence and capability."
         intro="Musembi S. Educational Consultancy provides training and professional development support for learners, educators, institutions, professionals and community groups. Training is designed around participants’ needs and the objectives of the requesting organisation."

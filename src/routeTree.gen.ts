@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FounderRouteImport } from './routes/founder'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -53,6 +54,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FounderRoute = FounderRouteImport.update({
+  id: '/founder',
+  path: '/founder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/founder': typeof FounderRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/founder': typeof FounderRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/founder': typeof FounderRoute
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/faq'
+    | '/founder'
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/faq'
+    | '/founder'
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/faq'
+    | '/founder'
     | '/how-it-works'
     | '/pricing'
     | '/privacy'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   ArticlesRoute: typeof ArticlesRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  FounderRoute: typeof FounderRoute
   HowItWorksRoute: typeof HowItWorksRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/founder': {
+      id: '/founder'
+      path: '/founder'
+      fullPath: '/founder'
+      preLoaderRoute: typeof FounderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesRoute: ArticlesRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  FounderRoute: FounderRoute,
   HowItWorksRoute: HowItWorksRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
