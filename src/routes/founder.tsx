@@ -34,7 +34,7 @@ function FounderPage() {
               alt={`${FOUNDER.name}, ${FOUNDER.role} of Musembi S. Educational Consultancy`}
               width={720}
               height={720}
-              className="aspect-[4/5] w-full object-cover object-top"
+              className="aspect-square w-full object-cover object-top"
             />
             <figcaption className="p-4 text-center">
               <p className="font-display text-lg text-primary-deep">{FOUNDER.name}</p>

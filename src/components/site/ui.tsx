@@ -88,7 +88,7 @@ export function PageHero({
   title,
   intro,
   more,
-  wide,
+  wide: _wide,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -105,16 +105,16 @@ export function PageHero({
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
           <span>{eyebrow}</span>
         </p>
-        <h1 className={cn("mt-3.5 font-display text-3xl font-normal leading-[1.18] sm:text-4xl lg:text-5xl animate-rise text-white", wide ? "max-w-5xl" : "max-w-3xl")}>
+        <h1 className={cn("mt-3.5 font-display text-3xl font-normal leading-[1.18] sm:text-4xl lg:text-5xl animate-rise text-white", "max-w-6xl")}>
           {title}
         </h1>
         {intro && (
-          <p className={cn("mt-4 text-base sm:text-lg leading-relaxed text-white/80 animate-rise", wide ? "max-w-4xl" : "max-w-2xl")}>
+          <p className={cn("mt-4 text-base sm:text-lg leading-relaxed text-white/80 animate-rise", "max-w-5xl")}>
             {intro}
           </p>
         )}
         {more && (
-          <More light className="mt-2 max-w-2xl">
+          <More light className="mt-2 max-w-5xl">
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">{more}</p>
           </More>
         )}
