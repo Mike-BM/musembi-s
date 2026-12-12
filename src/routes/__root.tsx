@@ -15,6 +15,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { SiteHeader, SiteFooter } from "@/components/site/Layout";
 import { FounderCard } from "@/components/site/FounderCard";
+import { ChristmasBanner } from "@/components/site/ChristmasBanner";
 import { BRAND, CONTACT } from "@/lib/site";
 import { PortalProvider } from "@/lib/portal/context";
 import { getPortalContent } from "@/lib/portal/api";
@@ -63,6 +64,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        // Apply the saved light/dark choice before the page paints, to avoid a flash.
+        children: "try{if(localStorage.getItem('ms-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -94,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -118,6 +123,7 @@ function RootComponent() {
           <Outlet />
         ) : (
           <>
+            <ChristmasBanner />
             <SiteHeader />
             <main>
               <Outlet />

@@ -5,6 +5,7 @@ import { BRAND } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useSite } from "@/lib/portal/context";
 import { btn, WhatsAppButton, WhatsAppIcon } from "./ui";
+import { ThemeToggle } from "./ThemeToggle";
 import logoImg from "@/assets/logo.jpeg";
 
 const NAV = [
@@ -58,7 +59,7 @@ function Brand({ light }: { light?: boolean }) {
         </span>
         <span className={cn(
           "text-[0.6rem] font-medium tracking-tight",
-          light ? "text-white/70" : "text-muted-foreground"
+          light ? "text-white/70" : "hidden text-muted-foreground sm:block"
         )}>
           Unlocking Potential, Shaping Futures
         </span>
@@ -92,7 +93,7 @@ export function SiteHeader() {
         <Brand />
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main Navigation" className="hidden items-center gap-4 xl:gap-6 lg:flex">
+        <nav aria-label="Main Navigation" className="hidden items-center gap-4 xl:gap-6 xl:flex">
           <div className="flex items-center gap-1">
             {NAV.map((n) => (
               <Link
@@ -109,7 +110,8 @@ export function SiteHeader() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 pl-3 border-l border-border/80">
+          <div className="flex items-center gap-2 pl-3 border-l border-border/80 xl:gap-3">
+            <ThemeToggle className="h-9 w-9" />
             <a
               href={`tel:+${CONTACT.phoneIntl}`}
               className="hidden 2xl:inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-muted-foreground hover:text-primary-deep"
@@ -120,7 +122,7 @@ export function SiteHeader() {
             </a>
             <Link
               to="/contact"
-              className={cn(btn.primary, "whitespace-nowrap px-4 py-2 text-xs font-semibold")}
+              className={cn(btn.primary, "whitespace-nowrap px-3 py-2 text-xs font-semibold xl:px-4")}
             >
               Request a Consultation
             </Link>
@@ -128,7 +130,8 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile quick WhatsApp + Hamburger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
+        <ThemeToggle className="h-9 w-9 sm:h-10 sm:w-10" />
         <a
           href={whatsapp()}
           target="_blank"
@@ -152,7 +155,7 @@ export function SiteHeader() {
 
       {/* Accessible Mobile Menu */}
       {open && (
-        <div id="mobile-navigation" className="border-t border-border bg-card lg:hidden animate-rise">
+        <div id="mobile-navigation" className="border-t border-border bg-card xl:hidden animate-rise">
           <nav aria-label="Mobile Navigation" className="container-site flex flex-col py-5 space-y-1">
             {NAV.map((n) => (
               <Link
