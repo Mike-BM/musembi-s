@@ -86,7 +86,7 @@ function AboutPage() {
               className="mt-6 h-auto w-full max-w-sm rounded-xl border border-border object-cover shadow-xs"
             />
           </Prose>
-          <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div id="founder" className="scroll-mt-24 overflow-hidden rounded-lg border border-border bg-card">
             <div className="grid gap-0 sm:grid-cols-[14rem_1fr]">
               <figure className="bg-secondary/40 sm:h-full">
                 <img

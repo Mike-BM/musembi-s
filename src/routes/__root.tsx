@@ -14,6 +14,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { SiteHeader, SiteFooter } from "@/components/site/Layout";
+import { FounderCard } from "@/components/site/FounderCard";
 import { BRAND, CONTACT } from "@/lib/site";
 import { PortalProvider } from "@/lib/portal/context";
 import { getPortalContent } from "@/lib/portal/api";
@@ -122,6 +123,7 @@ function RootComponent() {
               <Outlet />
             </main>
             <SiteFooter />
+            <FounderCard />
           </>
         )}
         <Toaster position="top-center" richColors />
