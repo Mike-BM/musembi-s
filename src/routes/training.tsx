@@ -41,24 +41,14 @@ function TrainingPage() {
         intro="Musembi S. Educational Consultancy provides training and professional development support for learners, educators, institutions, professionals and community groups. Training is designed around participants’ needs and the objectives of the requesting organisation."
       />
       <Section>
-        <div className="mb-12 grid gap-4 sm:grid-cols-2">
-          <img
-            src={PHOTOS.workshops}
-            alt="A facilitator leading a workshop around a table"
-            loading="lazy"
-            width={900}
-            height={300}
-            className="aspect-[2/1] w-full rounded-lg border border-border object-cover object-[50%_35%]"
-          />
-          <img
-            src={PHOTOS.lifelong}
-            alt="Adult learners writing in a classroom"
-            loading="lazy"
-            width={900}
-            height={300}
-            className="aspect-[2/1] w-full rounded-lg border border-border object-cover object-[50%_35%]"
-          />
-        </div>
+        <img
+          src={PHOTOS.guidedStudy}
+          alt="A teacher guiding learners through a textbook during a learning session"
+          loading="lazy"
+          width={1600}
+          height={900}
+          className="mb-12 aspect-[16/7] w-full rounded-xl border border-border object-cover object-[50%_35%] shadow-xs"
+        />
         <H3>Training areas</H3>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRAINING_AREAS.map((area, i) => {

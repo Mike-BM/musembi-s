@@ -177,8 +177,8 @@ function Home() {
             src={PHOTOS.learningTogether}
             alt="A teacher and learners working together over books and a laptop in a school library"
             loading="lazy"
-            width={1400}
-            height={788}
+            width={1600}
+            height={900}
             className="aspect-video w-full rounded-xl border border-border object-cover shadow-soft"
           />
           <div>

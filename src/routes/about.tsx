@@ -35,8 +35,8 @@ function AboutPage() {
               src={PHOTOS.guidedStudy}
               alt="A teacher guiding learners through a textbook in a library"
               loading="lazy"
-              width={1400}
-              height={788}
+              width={1600}
+              height={900}
               className="mt-6 aspect-video w-full rounded-lg border border-border object-cover"
             />
           </Prose>
@@ -81,8 +81,8 @@ function AboutPage() {
               src={PHOTOS.partnerships}
               alt="Partnerships: a handshake between professionals, with colleagues smiling behind"
               loading="lazy"
-              width={704}
-              height={388}
+              width={1408}
+              height={776}
               className="mt-6 h-auto w-full max-w-sm rounded-xl border border-border object-cover shadow-xs"
             />
           </Prose>

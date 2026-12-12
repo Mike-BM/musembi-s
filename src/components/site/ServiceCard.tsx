@@ -32,8 +32,8 @@ export function ServiceCard({ service }: { service: Service }) {
               src={SERVICE_PHOTOS[service.slug]}
               alt=""
               loading="lazy"
-              width={900}
-              height={300}
+              width={2104}
+              height={704}
               className="aspect-[8/5] w-full object-cover object-[50%_30%] sm:aspect-[2/1]"
             />
           ) : (
